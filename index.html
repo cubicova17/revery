@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><title>The Revery · Something Blue</title>
+<style>
+
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#142b2e;color:#fff9ec;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{--paper:#fbf4e7;--glass:rgba(20,31,31,.74);--rim:1px solid #fff3;--air:clamp(18px,3vw,54px);user-select:none;-webkit-user-select:none}button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;cursor:pointer;min-height:42px;padding:0 15px;border-radius:26px;transition:background .18s,color .18s}button:hover{background:#fffae627}button:focus-visible,a:focus-visible{outline:2px solid #ffc793;outline-offset:3px}button:active{transform:scale(.97)}svg{width:20px;height:20px;flex-shrink:0}img{object-fit:cover}small,.micro{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}h1,h2,h3,p{margin:0;font-weight:400}h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.036em}h2{font-size:clamp(36px,4.2vw,70px);line-height:1.04}h3{font-size:34px;line-height:1.15}#view,#fallback,#fade,#loading,.veil,#pins,#overlay{position:fixed;inset:0;width:100%;height:100%}#view{cursor:grab;touch-action:none}#view:active{cursor:grabbing}#fallback{object-fit:cover;display:none}.veil,#fade,#pins{pointer-events:none}.veil{background:linear-gradient(to bottom,#0c212682,transparent 23%,transparent 60%,#0a1c22ad 93%,#0a1c22b5)}#fade{background:#1e2b2a;opacity:0;transition:opacity .15s}#fade.go{opacity:.93}#loading{background:#142c2d;display:grid;place-content:center;text-align:center;gap:14px;z-index:20}#loading h1{font-size:56px}header,.bottom,.dock,.actions,.switch{display:flex;align-items:center;gap:10px}header,.bottom{position:fixed;left:var(--air);right:var(--air);justify-content:space-between;pointer-events:none}header{top:max(22px,env(safe-area-inset-top))}header>* , .bottom>*{pointer-events:auto}.switch,.glass,#toast{background:var(--glass);border:var(--rim);box-shadow:0 3px 19px #13221e18;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:40px}.switch{padding:4px;gap:1px}.switch button,.glass{font-size:14px;font-weight:500}.switch button{min-height:37px}.switch button[aria-pressed=true]{color:#252e29;background:#f8ecd5}.switch button:hover{background:#fff3dc33}.switch button[aria-pressed=true]:hover{background:#fff9eb}.circle{padding:0;width:46px;height:46px}.circle svg{width:21px;height:21px}.glass:hover{background:rgba(19,35,34,.91)}#home{padding:0;text-align:left;gap:14px;font-size:clamp(24px,2.55vw,43px);line-height:1.17;text-shadow:0 1px 5px #172e2e60}#home small{display:block;font:10px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.25em;margin-top:3px}#home:hover{background:none}#home svg{width:46px;height:55px;stroke-width:1.15}
+.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;display:flex;flex-direction:column;gap:0;min-height:auto;padding:0;filter:drop-shadow(0 1px 3px #16231b50)}.pin:hover{background:none}.pin:active{transform:translate(-50%,-100%)}.pin span{padding:6px 11px;background:#1a2c2bf0;border-radius:24px;font-size:13px;font-weight:500;border:1px solid #ffffff45}.pin i{height:22px;width:1px;background:#fff;position:relative}.pin i:after{content:'';position:absolute;left:-3px;bottom:-3px;border-radius:50%;height:7px;width:7px;background:white;box-shadow:0 0 0 4px #fff3}.pin.special span,.pin:hover span{background:var(--paper);color:#213535}
+.bottom{bottom:max(28px,env(safe-area-inset-bottom));align-items:flex-end}.readout{pointer-events:none;max-width:48%}.readout h2{text-shadow:0 2px 12px #0e312c55;margin:5px 0 17px}.readout small{font-size:11px;letter-spacing:.2em}.readout .actions{pointer-events:auto}.paging{display:flex;align-items:center;gap:1px;padding:3px;border-radius:36px;border:var(--rim);background:#24353177}.paging button{padding:0;width:38px;min-height:38px}#number{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.06em;margin:0 5px}#photo{padding:4px 15px 4px 4px;min-height:46px}#miniPhoto{width:45px;height:36px;border-radius:21px}#status{position:fixed;bottom:calc(182px + env(safe-area-inset-bottom));right:var(--air);text-shadow:0 1px 7px #000b;font-size:12px;opacity:.97;text-align:right;cursor:pointer;min-height:30px;padding:0 5px}
+.dock{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);flex-direction:column;gap:12px;pointer-events:none}.dock>.switch{pointer-events:auto;white-space:nowrap}.dock #auto{background:var(--paper);color:#213230;padding:0 18px}.dock #auto:hover{background:white}#auto svg{width:14px}#instructions{font-size:13px;text-align:center;text-shadow:0 1px 6px #000a}#map{display:block;position:relative;width:145px;height:145px;border:2px solid #f4edddbd;border-radius:50%;padding:0;overflow:hidden;box-shadow:0 6px 25px #0e1e2630}#mini{width:100%;height:100%;display:block}#map:hover{border-color:white}#trail{position:fixed;bottom:0;left:0;right:0;height:4px;background:#fff3}#progress{height:100%;background:#ffe5ad}#toast{position:fixed;top:17%;left:50%;transform:translate(-50%,-8px);padding:11px 20px;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;min-width:min(330px,90vw)}#toast.on{opacity:1;transform:translate(-50%,0)}#clean{position:fixed;right:calc(var(--air) + 52px);top:88px;font-size:12px;padding:4px 10px;min-height:30px;color:white;text-shadow:0 1px 5px #000b}#reset{position:fixed;right:var(--air);top:88px;font-size:12px;min-height:30px;padding:4px 5px;text-shadow:0 1px 5px #000b}
+#overlay{background:#08191edb;backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;z-index:5;padding:28px}#close{position:fixed;top:22px;right:26px;background:#102121bd;border:var(--rim);z-index:6}.panel{background:#f7f2e7;border-radius:19px;color:#27342f;overflow:auto;max-height:91vh;width:min(670px,94vw);padding:clamp(24px,3vw,45px);user-select:text;-webkit-user-select:text}.panel small{color:#796341}.panel h3{margin:8px 0 14px}.panel h4{font:normal 23px/1.2 Georgia;margin:22px 0 5px}.panel p{font-size:16px;line-height:1.58;margin:6px 0 13px}.panel a{text-decoration-color:#c0a57b;text-underline-offset:3px}#guide p:last-child{font-size:14px}#places{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:18px -8px 0}.location{display:flex;align-items:center;justify-content:flex-start;padding:7px 10px 7px 7px;gap:10px;border-radius:12px;text-align:left;font-size:15px}.location:hover,.location.active{background:#e8dfcd}.location img{width:60px;height:57px;border-radius:7px}.location small{display:block;font-size:10px;letter-spacing:.075em;margin-bottom:3px}.location svg{width:16px;margin-left:auto}
+#gallery{display:grid;width:min(1160px,93vw);grid-template-columns:1fr minmax(270px,30%);max-height:89vh;overflow:auto;gap:25px;align-items:center}#gallery figure{display:grid;position:relative;margin:0;place-content:center;min-height:360px;min-width:0}#fphoto{max-width:100%;max-height:81vh;object-fit:contain;display:block;margin:auto;border-radius:9px}#pprev,#pnext{position:absolute;top:calc(50% - 23px)}#pprev{left:10px}#pnext{right:10px}#gallery h3{font-size:41px;margin:10px 0 17px}#pdesc{line-height:1.55;font-size:16px}#thumbs{display:flex;gap:7px;flex-wrap:wrap;margin:23px 0 14px}#thumbs button{border-radius:7px;overflow:hidden;padding:0;border:2px solid transparent;opacity:.69}#thumbs button.sel{border-color:#fce7bf;opacity:1}#thumbs img{width:56px;height:55px}#psource{font-size:13px;text-underline-offset:4px}#joy{display:none;position:fixed;bottom:188px;left:25px;background:#13272170;border:var(--rim);border-radius:60px;width:100px;height:100px;touch-action:none}#nub{position:absolute;width:37px;height:37px;top:30px;left:30px;background:#fff8dfc7;border-radius:50%}body.clean header,body.clean .veil,body.clean .bottom,body.clean #pins,body.clean #status,body.clean .dock,body.clean #reset,body.clean #trail{display:none}body.clean #clean{top:18px;right:18px;background:#1a292b75;font-size:0}body.clean #clean:after{content:'Show controls';font-size:13px}.still #fallback{display:block}.still #view,.still #pins,.still .dock,.still #modes,.still #map,.still #joy{display:none!important}.still #status{background:#162929ce;padding:8px 18px} [hidden]{display:none!important}
+@media(min-width:1000px) and (max-width:1160px){#instructions{font-size:12px}#photo span{display:none}#photo{padding:5px}}
+@media(max-width:999px){.bottom{bottom:83px}.dock{bottom:18px}#instructions{display:none}#status{bottom:223px;font-size:11px}#map{width:122px;height:122px}#clean,#reset{top:80px}.readout{max-width:76%}.readout h2{margin-bottom:10px}.readout .actions{gap:7px}.dock{bottom:max(16px,env(safe-area-inset-bottom))}#gallery{grid-template-columns:1fr;gap:14px}#gallery figure{min-height:0}#fphoto{max-height:51vh}#gallery h3{font-size:28px;margin:6px 0}#pdesc{font-size:15px}#thumbs{margin:13px 0}#home svg{display:none}.pin span{font-size:12px}}
+@media(pointer:coarse){.walking #joy{display:block;bottom:240px}#instructions{display:none}}
+@media(max-width:720px){header{top:max(15px,env(safe-area-inset-top))}.actions{gap:6px}#modes span{display:none}.switch button{padding:0 11px}#full,#clean,#reset{display:none}.circle{width:41px;height:41px}#home small{font-size:9px}#status{top:67px;left:15px;right:auto;bottom:auto;font-size:11px;opacity:.9}.readout small{font-size:10px}#map{width:90px;height:90px;position:fixed;right:16px;top:83px}#photo{padding:4px 10px 4px 4px;font-size:13px}#photo span{display:inline}#places{grid-template-columns:1fr}#overlay{padding:64px 14px 14px}#close{top:10px;right:14px}.panel,#gallery{max-height:calc(100dvh - 84px)}.readout{max-width:95%}.readout h2{font-size:34px}.dock{width:100%;bottom:calc(12px + env(safe-area-inset-bottom))}.bottom{bottom:calc(78px + env(safe-area-inset-bottom))}#toast{top:22%}.pin i{height:15px}.pin span{font-size:11px}#home{font-size:23px}.walking #joy{width:97px;height:97px;bottom:calc(232px + env(safe-area-inset-bottom))}.panel{padding:20px}.panel h3{font-size:28px}.dock .switch button{font-size:13px}#gallery figure{max-height:52vh}#miniPhoto{width:39px}}
+@media(max-height:560px){#map,#status,#clean,#reset,#instructions,#home small{display:none}.bottom{bottom:16px}.dock{left:auto;right:15px;bottom:17px;transform:none;width:auto}.readout h2{font-size:30px}.walking #joy{left:14px;bottom:130px;scale:.76}.pin span{font-size:11px;padding:4px 9px}.pin i{height:12px}header{top:12px}#home{font-size:24px}.actions #full{display:none}#gallery{grid-template-columns:1fr minmax(250px,40%)}#fphoto{max-height:72vh}#gallery figure{max-height:80vh}}
+#daybar{position:fixed;top:max(91px,calc(env(safe-area-inset-top) + 60px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;align-items:center;max-width:calc(100vw - 32px);pointer-events:none}
+#daybar>*{pointer-events:auto}
+#stages{background:rgba(22,39,39,.91);box-shadow:0 6px 26px #15272533}
+#stages button{padding:0 14px;min-height:34px;font-size:13px}
+#shore{color:#ace6e1}#stages button[aria-pressed=true]{color:#252e29}
+#tools{display:flex;gap:1px;align-items:center;border-radius:22px;padding:2px 6px;background:#1a302fcd;box-shadow:none}
+#tools button{font-size:12px;padding:1px 10px;min-height:28px;position:relative}
+#tools button:hover{background:#ffffff21}
+#tools svg{width:14px;height:14px}
+#tools #motion{padding:0 7px}#tools #amount:after{content:'↻';opacity:.78}
+#tools #surface[aria-pressed=true]:before{content:'';border-radius:8px;width:6px;height:6px;background:#b9dfa8}
+#density{font-size:13px;min-height:25px;padding:0 2px 0 0;text-shadow:0 1px 5px #142424;pointer-events:auto;margin-bottom:12px;text-align:left;white-space:normal}
+#density:after{content:' ⓘ';opacity:.75}.readout h2{margin-bottom:3px}
+#toast{top:26%;z-index:2}body.clean #daybar,body.still #motion,body.still #amount,body.still #surface,body.still #density{display:none}
+#plan{width:min(920px,94vw);padding:24px}#plan figure{margin:0;display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:center}
+#plan svg{width:100%;height:auto;max-height:64vh;border-radius:12px;background:#efe6d6}#plan p{font-size:14px}#plan h3{margin-top:5px}
+#planNav{display:flex;flex-wrap:wrap;gap:5px;margin:17px 0 0}
+#planNav button{background:#ebdfcb;color:#27342f;min-height:34px;font-size:13px;padding:0 12px}
+#planNav button[aria-pressed=true],#goThere{color:#fff9ed;background:#234341}
+@media(min-width:1000px){#daybar{top:24px}#stages button{font-size:13px;padding:0 12px}#clean,#reset{top:83px}}
+@media(max-width:1420px){#daybar{top:86px}#clean,#reset{top:94px}}
+@media(max-width:1020px){#clean,#reset{display:none}#stages button{font-size:12px;padding:0 10px}}
+@media(max-width:720px){#daybar{top:74px;width:100%;max-width:100vw}
+#stages{overflow:auto;width:auto;max-width:calc(100vw - 16px);border-radius:17px;flex-wrap:wrap;justify-content:center;padding:3px}
+#stages button{font-size:12px;min-height:28px;padding:0 8px}#status{top:auto;bottom:222px;left:auto;right:9px;font-size:10px}#map{top:auto;bottom:111px;width:74px;height:74px;right:12px}#tools button{font-size:11px;padding:0 6px;gap:5px}#density{font-size:11px;max-width:69vw;margin-bottom:6px}.readout h2{font-size:29px}#toast{top:33%;width:max-content;max-width:88vw}#plan figure{display:flex;flex-direction:column;gap:14px}#plan svg{max-height:46vh}#plan{padding:18px}}
+@media(max-height:560px){#daybar{top:61px}#tools button{min-height:23px}#stages button{font-size:11px;min-height:25px;padding:0 7px}#density{margin-bottom:4px}#toast{top:41%}}
+#compare{position:fixed;top:max(178px,23vh);right:var(--air);padding:5px 5px 9px;display:grid;gap:7px;border-radius:16px;text-align:left;width:clamp(195px,19vw,328px);white-space:normal;overflow:hidden;font-size:12px}
+#compare img{width:100%;border-radius:11px;aspect-ratio:1.55}#compare span{padding:0 6px}
+.clean #compare,.still #compare{display:none}
+@media(max-height:730px),(max-width:780px){#compare{display:none}}
+@media(max-width:415px){#tools button{padding:1px 5px;font-size:10px}#tools{max-width:98vw}#tools #motion{padding:0 3px}}
+
+#daybar{width:max-content}#stages{max-width:calc(100vw - 28px);flex-wrap:wrap;justify-content:center}
+#tools{max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#topSound{display:flex;align-items:center;padding:3px}
+#music{padding:0 12px;min-height:36px;font-size:13px;color:#ffe9bb}
+#music[aria-pressed=true]{color:#193933;background:#fbeacb}
+#musicOptions{padding:0 11px 0 8px;min-height:36px;font-size:17px}
+#soundbox{position:fixed;right:var(--air);top:77px;z-index:6;background:#173333f7;color:#fff4d8;border-radius:20px;padding:20px;width:min(315px,94vw);box-shadow:0 15px 35px #0e201f61;max-height:calc(100dvh - 94px);overflow:auto}
+#soundbox h3{margin:8px 0 15px;font-size:23px;overflow-wrap:anywhere;line-height:1.15}
+#soundbox small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.81}
+#soundbox button{font-size:13px;min-height:35px;padding:0 10px}
+#soundbox button[aria-pressed=true]{background:#faebd8;color:#26443c}
+#soundClose{position:absolute;top:7px;right:8px}
+#soundbox label{font-size:13px;display:flex;gap:15px;align-items:center;margin-bottom:12px}
+#volume{flex:1;accent-color:#e3ba80}
+#soundbox p{font-size:12px;color:#f8e6d5bd;margin:9px 0 0;line-height:1.5}
+#player,#localSong,.clean #soundbox,#altitude{display:none}
+#fly{gap:7px}#fly svg{width:17px;height:17px}
+#plan figcaption{min-width:0}#plan p{margin:10px 0}#plan svg{max-height:54vh}
+#tools #sit,#tools #flip{color:#ffdcab}#density{max-width:36vw}
+#instructions{background:#10242173;padding:4px 11px;border-radius:16px;white-space:nowrap}
+@media(min-width:1000px) and (max-width:1790px){#daybar{top:84px}#clean,#reset{top:136px}}
+@media(max-width:1220px){#photo span,#instructions{display:none}#photo{padding:4px}#stages button{padding:0 9px;font-size:12px}.dock .switch button{padding:0 10px}}
+@media(max-width:999px){#home svg{display:none}#daybar{top:78px}#density{max-width:65vw}.dock .switch button{font-size:13px}#photo span{display:inline}}
+@media(max-width:880px){#modes span{display:none}#home{font-size:24px}#stages button{padding:0 8px}#stages{border-radius:20px}}
+@media(max-width:720px){#daybar{top:68px;max-width:100vw}#stages button{min-height:25px;padding:0 7px;font-size:11.5px}#music{padding:0 8px;font-size:12px;min-height:31px}#musicOptions{min-height:31px;padding:0 6px}#tools button{font-size:11px;min-height:25px}#soundbox{top:65px}#home small{display:none}#plan figure{align-items:stretch}#plan svg{max-height:43vh}#planNav button{min-height:29px;font-size:12px;padding:0 8px}#density{max-width:70vw}.dock #auto{padding:0 10px}.dock .switch button{gap:5px}}
+@media(max-width:520px){header{left:10px;right:10px}#modes button{padding:0 6px}#home{font-size:21px}#info{height:36px;width:36px;min-height:36px}#tools button{padding:0 5px}#tools{padding:3px}#stages{max-width:calc(100vw - 10px)}.dock .switch button{font-size:12px;padding:0 8px}.dock svg{width:17px;height:17px}#music{padding:0 7px;font-size:11.5px}}
+@media(max-width:390px){#home{font-size:18px}#musicOptions{font-size:13px}#modes button{padding:0 4px}#topSound{padding:1px}#tools button{font-size:10px}#home{max-width:66px;white-space:normal}#fly svg,.dock #auto svg{display:none}}
+@media(pointer:coarse){body.free #altitude{display:grid;position:fixed;right:15px;bottom:calc(241px + env(safe-area-inset-bottom));gap:7px}#altitude button{width:42px;height:42px;font-size:21px;touch-action:none}body.free.clean #altitude,body.free.still #altitude{display:none}}
+@media(max-height:560px){#daybar{top:58px}#altitude{bottom:112px!important}#stages button{min-height:23px;font-size:11px}#tools button{min-height:22px}#density{max-width:44vw}.dock .switch button{padding:0 7px;font-size:12px}.dock #auto svg{display:none}#home{font-size:21px}#modes span{display:none}}
+#daybar #tools button[hidden]{display:none!important}
+ #tools #quality{color:#f4dfb8}
+ #daybar #tools{background:rgba(20,37,37,.79)}
+ body.clean #status{display:none!important}
+ @media(max-width:800px){#tools{max-width:96vw;flex-wrap:wrap;justify-content:center}#tools button{padding:0 6px}}
+ body{--paper:#fffaee;--glass:#1f1b1bc9;--rim:1px solid #fff3;--air:clamp(20px,3.8vw,72px);background:#201613}
+.veil{background:linear-gradient(180deg,#100d0f75,transparent 23%,transparent 67%,#130e1087 95%,#130c0c99)}
+#loading,#fade{background:#241916}#loading h1{font-style:italic}#loading small{letter-spacing:.27em;color:#c6dced}
+header{top:max(env(safe-area-inset-top),4vh);z-index:3}
+#home{font-size:clamp(27px,2.4vw,47px);gap:10px}#home svg{display:block;width:45px;height:45px;filter:drop-shadow(0 1px 5px #36141630)}
+#home small{margin-top:4px;font-size:9px;letter-spacing:.27em}
+#music,#follow,#options{font-size:14px;font-weight:510;height:44px;min-height:44px}
+#music,#follow{padding:0 18px}
+#follow{color:#281c17;background:#fff7e9;box-shadow:0 4px 20px #2c130e1c}#follow:hover{background:#fff}
+#follow[aria-pressed=true],#music[aria-pressed=true]{color:white;background:#375e69}
+#options{width:44px}#options svg{width:19px}
+#options[aria-expanded=true]{background:var(--paper);color:#281c17}
+.bars{display:inline-flex;gap:2px;align-items:center;height:19px}
+.bars i{display:block;width:2px;height:5px;border-radius:4px;background:currentColor}
+.bars i:nth-child(2){height:13px;animation-delay:-.21s!important}
+.bars i:nth-child(3){height:17px;animation-delay:-.43s!important}
+.bars i:nth-child(4){height:10px;animation-delay:-.1s!important}
+#music[aria-pressed=true] i{animation:beat .51s ease-in-out infinite alternate}
+@keyframes beat{0%{transform:scaleY(.35)}100%{transform:scaleY(1.13)}}
+#popover{position:fixed;top:max(calc(env(safe-area-inset-top) + 60px),calc(4vh + 60px));right:var(--air);width:min(330px,94vw);padding:21px 19px 16px;z-index:4;border-radius:21px;background:#fff9efeF;box-shadow:0 8px 55px #160a0955;color:#2d2222;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-height:calc(89dvh - 60px);overflow:auto}
+#popover small{margin:0 7px;font-size:10px;color:#47665b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0}
+.grid button{font-size:13px;min-height:37px;padding:0 8px;background:#7050400d;white-space:normal;border-radius:10px}
+.grid button:hover{background:#375e69;color:#fff}
+#popover label{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:7px;gap:8px}#volume{max-width:52%;accent-color:#5c7768}
+#popover p{font-size:13px;padding:9px 7px 0;color:#685853;line-height:1.55}
+.bottom{bottom:max(5vh,env(safe-area-inset-bottom));gap:15px;align-items:flex-end}
+.readout{max-width:50%;pointer-events:none}
+.readout small{display:block;font-size:10px;color:#fff4db;letter-spacing:.22em;text-shadow:0 1px 6px #0009}
+.readout h2{margin:8px 0 0;letter-spacing:-.04em;font-size:clamp(38px,4.35vw,76px);line-height:1.02}
+#film{padding:5px;max-width:100%;margin-bottom:3px}
+#film button{min-height:41px;padding:0 clamp(11px,1.3vw,24px);font-size:14px}
+#film button:hover{background:#fff2}
+#film button[aria-pressed=true]{background:var(--paper);color:#271b17}
+#overlay{background:#110d0fba}.panel{background:#fffaee;color:#2c2221}.panel small{color:#455e66}
+#toast{font-size:13px;min-width:0;white-space:nowrap;top:auto;bottom:19vh}
+#restore{position:fixed;display:none;right:4vw;top:3vh;opacity:.34;min-height:32px;font-size:12px}
+.clean #restore{display:inline-flex}.clean #restore:hover{opacity:1}.clean header,.clean .bottom,.clean .veil,.clean #pins,.clean #popover,.clean #toast,.clean #joy,.clean #altitude,.clean #trail{display:none!important}
+.still #fallback{display:block}.still #follow,.still #yacht,.still #motion,.still #light,.still #auto{display:none}
+#photo{border-radius:10px;padding:0 4px;min-height:37px}#clean{position:static;color:inherit;text-shadow:none}
+#altitude{display:none}body.free #altitude{bottom:165px}#help{user-select:text}
+@media(min-width:951px) and (max-width:1190px){#film button{padding:0 12px}.readout h2{font-size:39px}}
+@media(max-width:950px){.bottom{flex-direction:column;align-items:flex-start;bottom:max(3vh,env(safe-area-inset-bottom));gap:16px}.readout{max-width:100%}.readout h2{font-size:38px}#film button{font-size:13px;min-height:37px;padding:0 12px}#film{margin:0}#musicText{display:none}#music{padding:0;width:44px}}
+@media(max-width:670px){body{--air:14px}header{top:max(18px,env(safe-area-inset-top));gap:6px}#home{font-size:22px;gap:5px;max-width:none;white-space:nowrap}#home svg{width:28px;height:28px}#home small{font-size:7px;letter-spacing:.23em}#music,#follow,#options{height:38px;min-height:38px;font-size:12px}#music,#options{width:38px}#follow{padding:0 12px}#follow svg{display:none}.actions{gap:5px}.readout{margin-left:5px}.readout h2{font-size:35px}.readout small{font-size:9px}
+#film{align-self:center;justify-content:space-between;margin:0;padding:3px;width:100%;gap:0}#film button{padding:0 7px;min-height:36px;font-size:clamp(10px,2.9vw,13px);flex:1}
+#popover{right:12px;top:max(66px,calc(env(safe-area-inset-top) + 47px))}
+#toast{bottom:24vh}.walking #joy{bottom:178px;left:15px}body.free #altitude{bottom:181px}
+#locations #places{grid-template-columns:1fr}.panel{max-height:82dvh}#overlay{padding:12px}#close{right:10px;top:9px;width:38px;height:38px;min-height:38px}
+}
+@media(max-width:390px){#home svg{display:none}#film button{padding:0 4px}#home{font-size:21px}#home small{display:block}#options,#music{width:34px}}
+@media(max-width:340px){#home small{display:none}#home{font-size:18px}#follow{font-size:11px;padding:0 8px}#film button{padding:0 3px}}
+@media(max-height:520px) and (orientation:landscape){header{top:9px}#home svg{height:27px;width:27px}#home{font-size:23px}#home small{display:none}#follow,#music,#options{height:34px;min-height:34px;font-size:12px}.bottom{align-items:flex-end;flex-direction:row;bottom:14px}.readout h2{font-size:26px}.readout small{font-size:8px}#film button{padding:0 8px;font-size:11px;min-height:30px}#film{width:auto;margin:0}#joy{scale:.68;bottom:68px!important}body.free #altitude{scale:.75;bottom:85px!important}#popover{top:51px;max-height:calc(100dvh - 62px)}}
+
+
+</style></head>
+<body>
+<canvas id="view" aria-label="Interactive 3D model of The Revery resort"></canvas>
+<img id="fallback" alt="The Revery · Model preview">
+<div class="veil"></div><div id="pins"></div><div id="fade"></div>
+<header>
+<button id="home" class="serif" title="Return to dinner">
+<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#ecf5ff"><path d="M33 31C-6 44 3 19 10 13Q23 3 33 31Z"/><path d="M33 32Q8 -3 39 4Q58 7 33 32Z"/><path d="M33 32Q52 -3 61 24Q62 44 33 32Z"/><path d="M33 32Q75 34 48 53Q35 63 33 32Z"/><path d="M33 32Q41 66 16 55Q-6 44 33 32Z"/></g><circle cx="32.5" cy="31" r="7.5" fill="#446285"/><circle cx="32" cy="31" r="10" stroke="#8ca578" fill="none" stroke-width="2.6" stroke-dasharray="1 3"/></svg><div>The Revery<small>Livadia · Crete</small></div></button>
+<div class="actions">
+<button id="music" class="glass" aria-pressed="false" aria-label="Play music" title="Маковий цвіт · Poppy Bloom"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="musicText">Music</span></button>
+<button id="follow" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M7 17a5 4 0 0110 0"/><circle cx="12" cy="9" r="2.5"/></svg><span>Follow the groom</span></button>
+<button id="options" class="circle glass" aria-label="More options" title="More options" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 15h18"/></svg></button>
+</div></header>
+<audio id="player" loop preload="none"></audio>
+<aside id="popover" hidden><small>Explore</small><div class="grid">
+<button id="menu">All views</button><button id="light">Lighting</button><button id="photo">Venue photos</button><button id="layout">Floor plans</button><button id="auto">Guided walk</button><button id="shore">Sea access</button>
+<button id="motion">Pause</button><button id="full">Full screen</button><button id="clean">Hide controls</button><button id="info">Guide &amp; credits</button></div>
+<label for="volume">Music volume<input type="range" id="volume" value="59" min="0" max="100"></label>
+<p id="help">Drag to look around. Scroll to move. Fly with WASD, E and Q.</p></aside>
+<div class="bottom"><div class="readout"><small id="tag"></small><h2 id="loc" aria-live="polite"></h2></div>
+<nav id="film" aria-label="Wedding views" class="switch">
+<button id="above">Aerial</button><button id="drinks">Drinks</button><button id="vows">Ceremony</button><button id="grand">Dinner</button><button id="upperDJ">DJ</button><button id="yacht">Yacht</button></nav>
+</div>
+<button id="restore" class="glass" aria-label="Show controls">Show controls</button>
+
+
+<div id="altitude"><button class="glass" id="ascend" aria-label="Fly up">↑</button><button class="glass" id="descend" aria-label="Fly down">↓</button></div><div id="joy"><div id="nub"></div></div><div id="trail" hidden><div id="progress"></div></div><div id="toast" role="status"></div>
+<div id="overlay" hidden><button class="circle" id="close" aria-label="Close"></button>
+<section class="panel" id="plan" hidden><figure><div id="diagram"></div><figcaption><small id="cap"></small><h3 id="planName"></h3><p id="planText"></p><p id="metric"></p><p>Dots show people. The scale bar shows model metres. Dimensions are estimates for comparing layouts. The DJ booth is marked separately. Service staff and equipment are omitted.</p><button id="goThere">Open this scene</button></figcaption></figure><div id="planNav"></div></section>
+<section class="panel" id="guide" hidden><small>Wedding study &nbsp; / &nbsp; 45 guests</small><h3>Something Blue</h3>
+<p>Walk down the aisle at St. Anthony’s, take a seat by the pool or follow the flower yacht off the coast. The six scenes below the view are shortcuts. Open <b>All views</b> to see the rest of the hotel, including the indoor options.</p>
+<h4>Looking around</h4>
+<p>Drag to turn and scroll to move. On a keyboard use WASD, E to rise and Q to descend. Hold Shift to speed up. On a phone use the thumb control and arrows. Flight passes through walls. Tap Aerial to orbit the hotel. In tracking mode drag to orbit your subject and scroll or pinch to zoom. Select the same tracking button again to return.</p>
+<p>Press G for the groom, Y for the yacht, L to change light, P for photos, T for the guided walk, H for a clear view and R to reset. Space pauses the action. Select <b>Music</b> for the original folk-electronic piece <i>Маковий цвіт</i>. DJ views switch to <i>Blue Hour</i>, a 126 BPM house set. Pause carries over between scenes. Use <b>Follow the groom</b> to see the couple walk down the aisle. Zoom in for a portrait.</p>
+<h4>Plans for the evening</h4>
+<p>The upper terrace has two proposed tables for 22 and 23 with a 3.2 m gap. For the DJ, the dining setup moves away. The indoor lounge provides a second option. The floor plans show the 45 guest places. The couple and DJ are additional.</p>
+<p>The flowers, outfits, yacht, sailing path and event setup are creative proposals. The asymmetric flowers take inspiration from <a target="_blank" rel="noopener" href="https://mutabor-flower.services/">Mutabor Flower Service</a>. Confirm the actual dimensions, wind exposure, clearances and music policy with The Revery. No yacht charter or landing has been arranged.</p>
+
+
+<h4 id="waterNote">Can you reach the sea?</h4>
+<p>Yes, on foot. The lower pool and the small beach are separate. A <a href="https://www.cntraveller.com/hotels/elafonisi/the-revery-elafonisi" target="_blank" rel="noopener">Condé Nast Traveller visit</a> describes the path to the bio pool and pebble-and-sand beach. A <a href="https://www.tripadvisor.com/Hotel_Review-g1028265-d34089329-Reviews-The_Revery_Elafonisi-Kissamos_Chania_Prefecture_Crete.html" target="_blank" rel="noopener">guest review</a> reports other guests swimming there and slippery rocks. Leading Hotels lists beach house access separately from the pool. Open <b>Sea access → View photos</b> and compare the first three images.</p>
+<p>The final path, elevation and waterline are approximate. No continuous step-free route, handrail, ladder or easy entry is verified. For guests who need easy access, ask for one uncut video from the lower pool to the first few metres in the water, showing the footing and the return uphill.</p>
+<h4>Scale and government records</h4>
+<p>The <a href="https://www.ktimatologio.gr/maps" target="_blank" rel="noopener">Hellenic Cadastre</a> directs visitors to its digital map. The national parcel layer in the <a href="https://sdigmap.tee.gov.gr/sdmquery/public/" target="_blank" rel="noopener">Single Digital Map</a> gave no usable parcel details at the approximate upper building (EGSA87 grid 457709 E, 3913941 N). The <a href="https://ypen.gov.gr/chorikos-schediasmos/elegchos-domimenou-perivallontos/e-adeies/" target="_blank" rel="noopener">public e-Άδειες register</a> was searched for Kissamos under ΛΙΒΑΔ, ΛΕΙΒΑΔ, ΑΜΥΓΔΑΛΟΚΕΦΑΛ and ΑΝΤΩΝ. I also checked selected records from April to June 2026. No returned project could be linked reliably to the hotel. This says nothing about permit status.</p>
+<p>The <a href="https://services.grhotels.gr/el/SearchAccomodation/HotelData/16615" target="_blank" rel="noopener">Hellenic Chamber of Hotels</a> lists 30 rooms and 55 beds under The Revery at Livadia, Amygdalokefali. The wedding offer covers 24 accommodation units. These counts may use different definitions. Confirm the room-by-room allocation for 45 guests. A <a href="https://www.dikaio.ai/prod-assets/fek/2022/02/02738.pdf#page=3" target="_blank" rel="noopener">2022 gazette entry</a> describes a 55-bed project at Agios Antonios under another name. Its connection to this property is unconfirmed and it supplied no dimensions for the model.</p>
+<p>Apple’s construction-stage satellite view suggests an upper building about 36–40 m long and a curved northern wing about 60–65 m across. The model uses about 36 m and 65 m. The revised shore extends farther west. The brochure gives combined indoor and outdoor areas. The 12 tent platforms and 11 suite footprints are scaled to those totals. Villa levels, individual room positions, terrace depths, chapel position, paths, slopes and interior walls still involve estimates.</p>
+<p>For a seating or supplier decision, obtain the dimensioned courtyard, bar lounge and terrace plans, including fixed furniture, aisle and door clearances. This model cannot establish guest capacity, legal boundaries or planning compliance.</p>
+<h4>What you see</h4>
+<p>Photographs from the hotel and Leading Hotels are projected onto selected surfaces, including bar shelving, the chapel, room openings, timber, stone and rocks. Some photo details repeat. Guests, furniture, landscape geometry, lighting and Gaussian splats are computer generated. The materials use photographic crops and surface relief. The pools reflect the model in real time. Ambient lighting is baked from the reconstructed landscape. Room views use photo panels and some furnishings are illustrative. This is a reconstruction from mixed sources.</p>
+<h4>Reference material</h4>
+<p><a target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1cNHFs3iR7M2WwLsT77jfiTD3zOyoZD1M/edit">The Revery Wedding Brochure 2027</a> · <a target="_blank" rel="noopener" href="https://www.thereverycrete.com/events">Weddings</a> · <a target="_blank" rel="noopener" href="https://www.thereverycrete.com/dine">Fílema</a> · <a target="_blank" rel="noopener" href="https://www.thereverycrete.com/stay">Accommodation</a> · <a target="_blank" rel="noopener" href="https://www.thereverycrete.com/stay/the-revery-villa">Villa</a> · <a target="_blank" rel="noopener" href="https://maps.apple.com/?ll=35.370292,23.536089&amp;z=18&amp;t=k">Apple Maps</a> · <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/C2h8bJCAJgAp7i5j8">Google Maps</a> · <a target="_blank" rel="noopener" href="https://www.lhw.com/hotel/The-Revery-Livadia-Greece">The Leading Hotels of the World</a>. Reference photography belongs to the respective rights holders.</p></section>
+<section class="panel" id="locations" hidden><small>Choose a viewpoint</small><h3>From cliff to cove</h3><div id="places"></div></section>
+<section id="gallery" hidden><figure><img id="fphoto" alt="Venue photograph"><button id="pprev" class="circle glass" aria-label="Previous photo"></button><button id="pnext" class="circle glass" aria-label="Next photo"></button></figure><div><small>Hotel photographs · <span id="pcounter"></span></small><h3 id="pname"></h3><p id="pdesc"></p><div id="thumbs"></div><a id="psource" target="_blank" rel="noopener"></a></div></section>
+</div>
+<div id="loading"><h1>The Revery</h1><small>Something Blue &nbsp; / &nbsp; Crete</small><noscript>Download this file and open it in a browser with JavaScript enabled.</noscript></div>
+<script defer src="./asset-0.js?v=blue2"></script>
+<script defer src="./asset-1.js?v=blue2"></script>
+<script defer src="./asset-2.js?v=blue2"></script>
+<script defer src="./asset-3.js?v=blue2"></script>
+<script defer src="./asset-4.js?v=blue2"></script>
+<script defer src="./asset-5.js?v=blue2"></script>
+<script defer src="./asset-6.js?v=blue2"></script>
+<script defer src="./asset-7.js?v=blue2"></script>
+<script defer src="./asset-8.js?v=blue2"></script>
+<script defer src="./revery.js?v=blue2"></script></body></html>
